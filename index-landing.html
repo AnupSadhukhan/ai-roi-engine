@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI ROI Engine — Know Exactly What Your AI Tools Are Worth</title>
+<meta name="description" content="Connect GitHub & Jira. Measure real productivity. Prove the dollar value of every AI investment to your CIO and CFO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #3B82F6;
+  --primary-dark: #2563EB;
+  --accent: #7C3AED;
+  --accent-light: #A78BFA;
+  --dark: #0F172A;
+  --dark-mid: #1E293B;
+  --dark-light: #334155;
+  --light: #F8FAFC;
+  --light-mid: #E2E8F0;
+  --gray: #64748B;
+  --success: #10B981;
+  --white: #FFFFFF;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--dark);
+  background: var(--light);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(0deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(59,130,246,0.3); }
+  50% { box-shadow: 0 0 40px rgba(124,58,237,0.4); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ==================== NAV ==================== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 16px 0;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+.nav.scrolled {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 10px 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+}
+.nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+.nav-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: white;
+}
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+  color: var(--white) !important;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 600 !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(59,130,246,0.4); }
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--dark);
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0F172A 0%, #1a1040 25%, #0F172A 50%, #0d2847 75%, #0F172A 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+.hero-orb-1 {
+  width: 600px; height: 600px;
+  background: var(--primary);
+  top: -200px; right: -100px;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  background: var(--accent);
+  bottom: -100px; left: -100px;
+}
+.hero-orb-3 {
+  width: 300px; height: 300px;
+  background: #10B981;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.05;
+}
+.hero .container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-content { animation: fadeInUp 1s ease; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: var(--primary);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+.hero-badge-dot {
+  width: 8px; height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse-glow 2s ease infinite;
+  box-shadow: 0 0 8px rgba(16,185,129,0.6);
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.hero h1 .gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent-light), #818CF8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 520px;
+  font-weight: 400;
+}
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  border: none;
+  letter-spacing: -0.01em;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(59,130,246,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59,130,246,0.4);
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+.hero-social-proof {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.85rem;
+}
+.hero-avatars {
+  display: flex;
+}
+.hero-avatars span {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  margin-right: -8px;
+  border: 2px solid var(--dark);
+}
+.hero-avatars span:nth-child(1) { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.hero-avatars span:nth-child(2) { background: linear-gradient(135deg, #7C3AED, #6D28D9); }
+.hero-avatars span:nth-child(3) { background: linear-gradient(135deg, #10B981, #059669); }
+.hero-avatars span:nth-child(4) { background: linear-gradient(135deg, #F59E0B, #D97706); }
+
+/* Dashboard mockup */
+.hero-mockup {
+  animation: fadeIn 1.2s ease 0.3s both;
+}
+.dashboard-mockup {
+  background: var(--dark-mid);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  animation: float 6s ease-in-out infinite, pulse-glow 4s ease infinite;
+  transform: perspective(1000px) rotateY(-2deg) rotateX(1deg);
+}
+.mockup-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.3);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.mockup-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.mockup-dot:nth-child(1) { background: #EF4444; }
+.mockup-dot:nth-child(2) { background: #F59E0B; }
+.mockup-dot:nth-child(3) { background: #10B981; }
+.mockup-topbar-title {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.75rem;
+  margin-left: 8px;
+  font-weight: 500;
+}
+.mockup-body { padding: 20px; }
+.mockup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.mockup-header-title {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.mockup-header-badge {
+  background: rgba(16,185,129,0.15);
+  color: var(--success);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.mockup-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.mockup-kpi {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 14px;
+}
+.mockup-kpi-label {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.mockup-kpi-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.kpi-green { color: var(--success); }
+.kpi-blue { color: var(--primary); }
+.kpi-purple { color: var(--accent-light); }
+.kpi-amber { color: #F59E0B; }
+.mockup-chart {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 14px;
+  height: 100px;
+  position: relative;
+  overflow: hidden;
+}
+.mockup-chart-label {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mockup-chart svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 60px;
+}
+
+/* ==================== SECTIONS ==================== */
+.section {
+  padding: 100px 0;
+}
+.section-dark {
+  background: var(--dark);
+  color: var(--white);
+}
+.section-light {
+  background: var(--light);
+}
+.section-alt {
+  background: var(--white);
+}
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.section-label-dark { color: var(--accent-light); }
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--gray);
+  max-width: 600px;
+  line-height: 1.7;
+}
+.section-subtitle-dark { color: rgba(255,255,255,0.5); }
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.section-header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* ==================== PROBLEM ==================== */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.problem-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid var(--light-mid);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.problem-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: transparent;
+}
+.problem-card:hover::before { opacity: 1; }
+.problem-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.problem-icon-1 { background: rgba(239,68,68,0.1); }
+.problem-icon-2 { background: rgba(245,158,11,0.1); }
+.problem-icon-3 { background: rgba(124,58,237,0.1); }
+.problem-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.problem-card p {
+  color: var(--gray);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.problem-persona {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--light-mid);
+  font-size: 0.8rem;
+  color: var(--gray);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==================== HOW IT WORKS ==================== */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 48px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  opacity: 0.2;
+}
+.step-card {
+  text-align: center;
+  position: relative;
+}
+.step-number {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  position: relative;
+  z-index: 2;
+}
+.step-number-1 {
+  background: linear-gradient(135deg, var(--primary), #60A5FA);
+  color: white;
+  box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+}
+.step-number-2 {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: white;
+  box-shadow: 0 8px 20px rgba(124,58,237,0.3);
+}
+.step-number-3 {
+  background: linear-gradient(135deg, var(--success), #34D399);
+  color: white;
+  box-shadow: 0 8px 20px rgba(16,185,129,0.3);
+}
+.step-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.step-card .step-name {
+  font-size: 0.85rem;
+  color: var(--gray);
+  line-height: 1.6;
+  max-width: 280px;
+  margin: 0 auto;
+}
+.step-time {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 12px;
+  background: rgba(59,130,246,0.08);
+  color: var(--primary);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ==================== METRICS ==================== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.metric-card {
+  background: var(--dark-mid);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 28px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.metric-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59,130,246,0.3);
+  box-shadow: 0 8px 30px rgba(59,130,246,0.1);
+}
+.metric-card-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.metric-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.metric-before-after {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.metric-val {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.metric-before {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.5);
+}
+.metric-arrow {
+  color: rgba(255,255,255,0.2);
+  font-size: 0.8rem;
+}
+.metric-after {
+  background: rgba(16,185,129,0.15);
+  color: var(--success);
+}
+.metric-improvement {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--success);
+  letter-spacing: -0.02em;
+}
+
+/* ==================== ROI PREVIEW ==================== */
+.roi-preview {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #1E3A5F, #2D1B69, #1E3A5F);
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+.roi-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(124,58,237,0.15) 0%, transparent 50%);
+}
+.roi-preview .container { position: relative; z-index: 2; text-align: center; }
+.roi-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.roi-stat {
+  padding: 24px;
+}
+.roi-stat-value {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.roi-stat-label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 500;
+}
+.roi-context {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.roi-context em {
+  color: rgba(255,255,255,0.7);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ==================== FLYWHEEL ==================== */
+.flywheel-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.flywheel-text h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+.flywheel-text p {
+  color: var(--gray);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.flywheel-visual {
+  position: relative;
+}
+.flywheel-ring {
+  width: 380px;
+  height: 380px;
+  margin: 0 auto;
+  position: relative;
+}
+.flywheel-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px; height: 120px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 8px 30px rgba(59,130,246,0.3);
+  line-height: 1.3;
+}
+.flywheel-node {
+  position: absolute;
+  width: 110px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+.flywheel-node-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-md);
+}
+.fw-node-1 { top: 0; left: 50%; transform: translateX(-50%); }
+.fw-node-1 .flywheel-node-icon { background: linear-gradient(135deg, #DBEAFE, #EFF6FF); }
+.fw-node-2 { top: 50%; right: 0; transform: translateY(-50%); }
+.fw-node-2 .flywheel-node-icon { background: linear-gradient(135deg, #EDE9FE, #F5F3FF); }
+.fw-node-3 { bottom: 0; left: 50%; transform: translateX(-50%); }
+.fw-node-3 .flywheel-node-icon { background: linear-gradient(135deg, #D1FAE5, #ECFDF5); }
+.fw-node-4 { top: 50%; left: 0; transform: translateY(-50%); }
+.fw-node-4 .flywheel-node-icon { background: linear-gradient(135deg, #FEF3C7, #FFFBEB); }
+.flywheel-orbit {
+  position: absolute;
+  inset: 30px;
+  border: 2px dashed rgba(59,130,246,0.15);
+  border-radius: 50%;
+  animation: spin-slow 30s linear infinite;
+}
+
+/* ==================== INVESTORS ==================== */
+.investor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.investor-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.3s ease;
+}
+.investor-card:hover {
+  border-color: rgba(59,130,246,0.3);
+  background: rgba(255,255,255,0.06);
+}
+.investor-card-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.investor-card h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.investor-card p {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.investor-card .big-number {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--primary), var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  letter-spacing: -0.03em;
+}
+
+/* ==================== DEMO ==================== */
+.demo-section { padding: 100px 0; }
+.demo-frame {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--light-mid);
+  margin-top: 48px;
+}
+.demo-frame-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: var(--dark);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.demo-frame-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.demo-frame-dot:nth-child(1) { background: #EF4444; }
+.demo-frame-dot:nth-child(2) { background: #F59E0B; }
+.demo-frame-dot:nth-child(3) { background: #10B981; }
+.demo-frame-url {
+  margin-left: 12px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 4px 14px;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.8rem;
+  flex: 1;
+  max-width: 400px;
+}
+.demo-frame iframe {
+  width: 100%;
+  height: 700px;
+  border: none;
+  display: block;
+}
+
+/* ==================== CTA FOOTER ==================== */
+.cta-footer {
+  padding: 100px 0;
+  background: var(--dark);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 50%, rgba(59,130,246,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 50%, rgba(124,58,237,0.1) 0%, transparent 50%);
+}
+.cta-footer .container { position: relative; z-index: 2; }
+.cta-footer h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 16px;
+  letter-spacing: -0.03em;
+}
+.cta-footer .section-subtitle {
+  color: rgba(255,255,255,0.5);
+  margin: 0 auto 32px;
+}
+.cta-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.95rem;
+  margin-bottom: 32px;
+}
+.cta-email a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.cta-email a:hover { text-decoration: underline; }
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+  padding: 32px 0;
+  background: #0a1120;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer p {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.85rem;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .hero .container { grid-template-columns: 1fr; text-align: center; }
+  .hero-sub { margin: 0 auto 36px; }
+  .hero-buttons { justify-content: center; }
+  .hero-social-proof { justify-content: center; }
+  .hero-mockup { max-width: 500px; margin: 40px auto 0; }
+  .flywheel-layout { grid-template-columns: 1fr; text-align: center; }
+  .flywheel-ring { width: 320px; height: 320px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    padding: 24px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-toggle { display: block; }
+  .section { padding: 64px 0; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; gap: 48px; }
+  .steps-grid::before { display: none; }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .roi-stats { grid-template-columns: repeat(2, 1fr); }
+  .investor-grid { grid-template-columns: 1fr; }
+  .flywheel-ring { width: 280px; height: 280px; }
+  .flywheel-node { width: 90px; font-size: 0.65rem; }
+  .flywheel-node-icon { width: 40px; height: 40px; font-size: 16px; }
+  .flywheel-center { width: 90px; height: 90px; font-size: 0.7rem; }
+  .demo-frame iframe { height: 450px; }
+  .hero-mockup { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 2rem; }
+  .hero-buttons { flex-direction: column; align-items: stretch; }
+  .btn { justify-content: center; }
+  .roi-stats { grid-template-columns: 1fr; }
+  .roi-stat-value { font-size: 2.2rem; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-8 4 6 3-4 3 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      AI ROI Engine
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#problem">Problem</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#investors">Investors</a>
+      <a href="#demo" class="nav-cta">Live Demo</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Now measuring ROI for engineering teams
+      </div>
+      <h1>Know Exactly What Your <span class="gradient-text">AI Tools Are Worth</span></h1>
+      <p class="hero-sub">Connect GitHub &amp; Jira. See real productivity data. Get the dollar value of every AI dollar spent.</p>
+      <div class="hero-buttons">
+        <a href="#demo" class="btn btn-primary">See Live Demo <span>&rarr;</span></a>
+        <a href="mailto:anup.sadhukhan@kibocommerce.com" class="btn btn-secondary">Book a Call</a>
+      </div>
+      <div class="hero-social-proof">
+        <div class="hero-avatars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        Trusted by engineering leaders at growing companies
+      </div>
+    </div>
+
+    <div class="hero-mockup">
+      <div class="dashboard-mockup">
+        <div class="mockup-topbar">
+          <span class="mockup-dot"></span>
+          <span class="mockup-dot"></span>
+          <span class="mockup-dot"></span>
+          <span class="mockup-topbar-title">AI ROI Engine &mdash; Dashboard</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-header">
+            <span class="mockup-header-title">ROI Overview</span>
+            <span class="mockup-header-badge">&#9679; Live</span>
+          </div>
+          <div class="mockup-kpi-grid">
+            <div class="mockup-kpi">
+              <div class="mockup-kpi-label">Total ROI</div>
+              <div class="mockup-kpi-value kpi-green">324%</div>
+            </div>
+            <div class="mockup-kpi">
+              <div class="mockup-kpi-label">Annual Savings</div>
+              <div class="mockup-kpi-value kpi-blue">$487K</div>
+            </div>
+            <div class="mockup-kpi">
+              <div class="mockup-kpi-label">Hours Saved</div>
+              <div class="mockup-kpi-value kpi-purple">1,240</div>
+            </div>
+            <div class="mockup-kpi">
+              <div class="mockup-kpi-label">Payback Period</div>
+              <div class="mockup-kpi-value kpi-amber">2.1 mo</div>
+            </div>
+          </div>
+          <div class="mockup-chart">
+            <div class="mockup-chart-label">Productivity Trend (6mo)</div>
+            <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,50 Q50,45 80,42 T160,35 T240,20 T320,10 T400,5 L400,60 L0,60Z" fill="url(#chartGrad)"/>
+              <path d="M0,50 Q50,45 80,42 T160,35 T240,20 T320,10 T400,5" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROBLEM ==================== -->
+<section class="section section-light" id="problem">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">The $150B Question<br>Nobody Can Answer</h2>
+      <p class="section-subtitle">Companies are pouring billions into AI tools. Not a single one can tell you if it's working.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon problem-icon-1">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3>CIOs are spending millions on AI tools with zero attribution</h3>
+        <p>Copilot, Cursor, Tabnine, ChatGPT Enterprise -- the bills keep growing but there is no way to attribute productivity gains to any specific tool.</p>
+        <div class="problem-persona">&#128100; CIO Pain</div>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon problem-icon-2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"><path d="M12 20V10"/><path d="M6 20V4"/><path d="M18 20v-6"/></svg>
+        </div>
+        <h3>Engineering leaders can't prove AI is actually helping</h3>
+        <p>Your team says Copilot saves them hours. Leadership asks for data. You have anecdotes, not answers. Sound familiar?</p>
+        <div class="problem-persona">&#128187; VP Engineering Pain</div>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon problem-icon-3">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0M12 15h0M17 15h0M7 10h0M12 10h0"/></svg>
+        </div>
+        <h3>CFOs see the invoices but not the impact</h3>
+        <p>$19 per seat per month times 500 developers is $114K/year. Finance sees cost. Nobody shows them value.</p>
+        <div class="problem-persona">&#128176; CFO Pain</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOW IT WORKS ==================== -->
+<section class="section section-alt" id="how-it-works">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Three Steps to Proving ROI</h2>
+      <p class="section-subtitle">From connected to calculated in minutes, not months.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-number step-number-1">1</div>
+        <h3>Connect</h3>
+        <p class="step-name">Link GitHub &amp; Jira in 5 minutes. OAuth-based, read-only access. No code changes required.</p>
+        <span class="step-time">5 min setup</span>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-number step-number-2">2</div>
+        <h3>Measure</h3>
+        <p class="step-name">We analyze PRs, tickets, and sprints before &amp; after AI tool adoption to establish a real baseline.</p>
+        <span class="step-time">Automated analysis</span>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-number step-number-3">3</div>
+        <h3>Prove ROI</h3>
+        <p class="step-name">Get a live dashboard showing exact dollar value saved, hours reclaimed, and payback period.</p>
+        <span class="step-time">Real-time results</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== METRICS ==================== -->
+<section class="section section-dark" id="metrics">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label section-label-dark">Key Metrics We Track</div>
+      <h2 class="section-title" style="color:var(--white)">The Numbers That<br>Prove AI Works</h2>
+      <p class="section-subtitle section-subtitle-dark">Six core metrics measured before and after AI adoption -- with real benchmarks.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card reveal reveal-delay-1">
+        <div class="metric-card-icon">&#9201;</div>
+        <h4>PR Merge Time</h4>
+        <div class="metric-before-after">
+          <span class="metric-val metric-before">4.2 days</span>
+          <span class="metric-arrow">&rarr;</span>
+          <span class="metric-val metric-after">1.8 days</span>
+        </div>
+        <div class="metric-improvement">-57%</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-2">
+        <div class="metric-card-icon">&#128269;</div>
+        <h4>Code Review Speed</h4>
+        <div class="metric-before-after">
+          <span class="metric-val metric-before">6.5 hrs</span>
+          <span class="metric-arrow">&rarr;</span>
+          <span class="metric-val metric-after">2.1 hrs</span>
+        </div>
+        <div class="metric-improvement">-68%</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-3">
+        <div class="metric-card-icon">&#128640;</div>
+        <h4>PR Throughput</h4>
+        <div class="metric-before-after">
+          <span class="metric-val metric-before">3.2/wk</span>
+          <span class="metric-arrow">&rarr;</span>
+          <span class="metric-val metric-after">5.8/wk</span>
+        </div>
+        <div class="metric-improvement">+81%</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-1">
+        <div class="metric-card-icon">&#127919;</div>
+        <h4>Ticket Resolution</h4>
+        <div class="metric-before-after">
+          <span class="metric-val metric-before">3.1 days</span>
+          <span class="metric-arrow">&rarr;</span>
+          <span class="metric-val metric-after">1.4 days</span>
+        </div>
+        <div class="metric-improvement">-55%</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-2">
+        <div class="metric-card-icon">&#9889;</div>
+        <h4>Sprint Velocity</h4>
+        <div class="metric-before-after">
+          <span class="metric-val metric-before">34 pts</span>
+          <span class="metric-arrow">&rarr;</span>
+          <span class="metric-val metric-after">52 pts</span>
+        </div>
+        <div class="metric-improvement">+53%</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-3">
+        <div class="metric-card-icon">&#9989;</div>
+        <h4>Story Completion</h4>
+        <div class="metric-before-after">
+          <span class="metric-val metric-before">72%</span>
+          <span class="metric-arrow">&rarr;</span>
+          <span class="metric-val metric-after">94%</span>
+        </div>
+        <div class="metric-improvement">+31%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ROI PREVIEW ==================== -->
+<section class="roi-preview">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label section-label-dark" style="justify-content:center;">ROI Preview</div>
+      <h2 class="section-title" style="color:var(--white); text-align:center; margin-bottom:48px;">Real Results. Real Numbers.</h2>
+    </div>
+    <div class="roi-stats">
+      <div class="roi-stat reveal reveal-delay-1">
+        <div class="roi-stat-value">324%</div>
+        <div class="roi-stat-label">Return on Investment</div>
+      </div>
+      <div class="roi-stat reveal reveal-delay-2">
+        <div class="roi-stat-value">$487K</div>
+        <div class="roi-stat-label">Annual Savings</div>
+      </div>
+      <div class="roi-stat reveal reveal-delay-3">
+        <div class="roi-stat-value">2.1 mo</div>
+        <div class="roi-stat-label">Payback Period</div>
+      </div>
+      <div class="roi-stat reveal reveal-delay-4">
+        <div class="roi-stat-value">1,240</div>
+        <div class="roi-stat-label">Hours Saved Per Year</div>
+      </div>
+    </div>
+    <div class="roi-context reveal reveal-delay-5">
+      These are real numbers from a <em>14-person engineering team</em> using GitHub Copilot for <em>6 months</em>.
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FLYWHEEL ==================== -->
+<section class="section section-light" id="flywheel">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">The Moat</div>
+      <h2 class="section-title">The Data Flywheel</h2>
+      <p class="section-subtitle">Every company that connects makes everyone smarter. Benchmarks from 200+ companies become the industry standard.</p>
+    </div>
+    <div class="flywheel-layout">
+      <div class="flywheel-text reveal">
+        <h3>Network effects that compound</h3>
+        <p>When a company connects to AI ROI Engine, their anonymized metrics feed into our benchmark database. More companies means more accurate benchmarks. More accurate benchmarks attract more companies.</p>
+        <h3>The standard CIOs reference</h3>
+        <p>After 200 companies, our benchmarks become the definitive source for AI productivity data. CIOs stop asking "is AI working?" and start asking "how do we compare to the benchmark?"</p>
+        <h3>Defensible and growing</h3>
+        <p>Every new connection strengthens the dataset. Competitors would need to rebuild the entire benchmark network from scratch -- by which point we are already the standard.</p>
+      </div>
+      <div class="flywheel-visual reveal reveal-delay-2">
+        <div class="flywheel-ring">
+          <div class="flywheel-orbit"></div>
+          <div class="flywheel-center">Data<br>Flywheel</div>
+          <div class="flywheel-node fw-node-1">
+            <div class="flywheel-node-icon">&#128279;</div>
+            Company Connects
+          </div>
+          <div class="flywheel-node fw-node-2">
+            <div class="flywheel-node-icon">&#128202;</div>
+            Data Feeds Benchmarks
+          </div>
+          <div class="flywheel-node fw-node-3">
+            <div class="flywheel-node-icon">&#128161;</div>
+            Better Insights
+          </div>
+          <div class="flywheel-node fw-node-4">
+            <div class="flywheel-node-icon">&#128640;</div>
+            More Companies Join
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INVESTORS ==================== -->
+<section class="section section-dark" id="investors">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label section-label-dark">For Investors</div>
+      <h2 class="section-title" style="color:var(--white)">The Opportunity</h2>
+      <p class="section-subtitle section-subtitle-dark">Attribution infrastructure for the $150B+ AI tools market.</p>
+    </div>
+    <div class="investor-grid">
+      <div class="investor-card reveal reveal-delay-1">
+        <div class="investor-card-label">Market</div>
+        <div class="big-number">$150B+</div>
+        <h3>AI tool market with zero attribution infrastructure</h3>
+        <p>Companies are buying AI tools at record pace. Nobody can measure if they work. We are the measurement layer.</p>
+      </div>
+      <div class="investor-card reveal reveal-delay-2">
+        <div class="investor-card-label">Moat</div>
+        <div class="big-number">200+</div>
+        <h3>Companies create an unbeatable benchmark</h3>
+        <p>Data flywheel -- after 200 companies, our benchmarks become the standard CIOs reference when evaluating AI investments.</p>
+      </div>
+      <div class="investor-card reveal reveal-delay-3">
+        <div class="investor-card-label">Revenue</div>
+        <div class="big-number">$12</div>
+        <h3>Per developer, per month SaaS pricing</h3>
+        <p>Per-seat model that scales with the customer. A 500-dev org is $72K ARR. Land and expand with pilot teams.</p>
+      </div>
+      <div class="investor-card reveal reveal-delay-4">
+        <div class="investor-card-label">TAM</div>
+        <div class="big-number">500K+</div>
+        <h3>Companies buying AI dev tools globally</h3>
+        <p>Every company purchasing Copilot, Cursor, or similar tools is a potential customer. The market is massive and growing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DEMO ==================== -->
+<section class="section section-light demo-section" id="demo">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Interactive Demo</div>
+      <h2 class="section-title">See It In Action</h2>
+      <p class="section-subtitle">Try the interactive demo -- no signup required.</p>
+    </div>
+    <div class="demo-frame reveal reveal-delay-1">
+      <div class="demo-frame-topbar">
+        <span class="demo-frame-dot"></span>
+        <span class="demo-frame-dot"></span>
+        <span class="demo-frame-dot"></span>
+        <span class="demo-frame-url">app.airoiengine.com/demo</span>
+      </div>
+      <iframe src="demo-dashboard.html" title="AI ROI Engine Interactive Demo" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA FOOTER ==================== -->
+<section class="cta-footer">
+  <div class="container">
+    <h2 class="reveal">Ready to Measure Your AI ROI?</h2>
+    <p class="section-subtitle reveal reveal-delay-1">Stop guessing. Start proving. Connect in 5 minutes and see your first ROI report today.</p>
+    <div class="cta-email reveal reveal-delay-2">
+      <span>&#9993;</span>
+      <a href="mailto:anup.sadhukhan@kibocommerce.com">anup.sadhukhan@kibocommerce.com</a>
+    </div>
+    <div class="cta-buttons reveal reveal-delay-3">
+      <a href="#demo" class="btn btn-primary">Start Free Pilot <span>&rarr;</span></a>
+      <a href="mailto:anup.sadhukhan@kibocommerce.com" class="btn btn-secondary">Talk to Founder</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <p>AI ROI Engine &copy; 2026 &bull; Built for Engineering Leaders</p>
+  </div>
+</footer>
+
+<!-- ==================== JS ==================== -->
+<script>
+(function() {
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(function(el) { observer.observe(el); });
+
+  // Nav scroll
+  var nav = document.getElementById('nav');
+  var lastScroll = 0;
+  window.addEventListener('scroll', function() {
+    var y = window.scrollY;
+    if (y > 80) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastScroll = y;
+  });
+
+  // Mobile toggle
+  var toggle = document.getElementById('mobileToggle');
+  var navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', function() {
+    navLinks.classList.toggle('active');
+  });
+
+  // Close mobile menu on link click
+  navLinks.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
